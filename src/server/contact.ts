@@ -114,7 +114,7 @@ export const sendContactMessage = createServerFn({ method: 'POST' })
       subject: oneLine(`New message from ${name} via your portfolio`),
       text: `${name} <${message.email}> wrote:\n\n${message.message}\n\nReply to this email to answer them.`,
       html: card(`New message from ${esc(name)}`, [
-        `<p style="margin:0 0 16px;font-size:14px;color:#616061"><a href="mailto:${esc(message.email)}" style="color:#2563eb">${esc(message.email)}</a></p>`,
+        `<p style="margin:0 0 16px;font-size:14px;color:#616061"><a href="mailto:${esc(message.email)}" style="color:#c8421a">${esc(message.email)}</a></p>`,
         `<div style="padding:16px;border-radius:10px;background:#f6f6f4;font-size:15px;line-height:23px;white-space:normal">${body}</div>`,
       ], 'Sent from the contact form on your portfolio. Reply to this email to answer them.'),
     })

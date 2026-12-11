@@ -14,6 +14,7 @@ import { ContactForm } from '#/components/ContactForm'
 import { IdCard } from '#/components/IdCard'
 import { TechIcon, techColor, techLogo } from '#/components/TechIcon'
 import { Typewriter } from '#/components/Typewriter'
+import { Rich } from '#/components/Rich'
 
 // The email address, large, with a button that copies it.
 function CopyEmail({ email }: { email: string }) {
@@ -42,7 +43,7 @@ export const Route = createFileRoute('/_main/')({
 })
 
 function Landing() {
-  const { profile, hero, stats, resume, contact } = content
+  const { profile, hero, stats, resume, contact, about } = content
 
   const { data: featured } = useLiveQuery({
     query: (q) =>
@@ -77,7 +78,7 @@ function Landing() {
               </h1>
             </Reveal>
             <Reveal delay={160}>
-              <p className="hero-sub">{hero.subtitle}</p>
+              <p className="hero-sub"><Rich text={hero.subtitle} /></p>
             </Reveal>
             <Reveal delay={240} className="hero-ctas">
               <Link to="/work" className="btn btn-light btn-lg">
@@ -143,7 +144,7 @@ function Landing() {
         {/* ── Selected work ── */}
         <section id="work" className="block">
           <SectionHead eyebrow="Selected work" title="Things I’ve built and shipped.">
-            A few projects I’m proud of — what the problem was, what I built, and what changed.
+            What the problem was, how I built it, and what I’d do differently.
           </SectionHead>
           <div className="feature-grid">
             {featured.map((p, i) => (
@@ -155,6 +156,21 @@ function Landing() {
           <Reveal className="section-more">
             <Link to="/work" className="text-link">See all projects <Icon name="arrowRight" /></Link>
           </Reveal>
+        </section>
+
+        {/* ── Lab: what I'm building and exploring right now ── */}
+        <section id="lab" className="block">
+          <SectionHead eyebrow="Lab" title="What I’m tinkering with now.">
+            The side of the work that doesn’t fit on a resume yet.
+          </SectionHead>
+          <div className="lab-grid">
+            {about.now.map((n, i) => (
+              <Reveal key={n.label} delay={i * 80} className="lab-item">
+                <p className="lab-label">{n.label}</p>
+                <p className="lab-value">{n.value}</p>
+              </Reveal>
+            ))}
+          </div>
         </section>
 
         {/* ── Writing ── */}

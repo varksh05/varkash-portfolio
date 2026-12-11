@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { content } from '#/content'
 import { Icon } from './Icon'
+import { Wordmark } from './Wordmark'
 
 export function Nav() {
   const { profile } = content
@@ -29,7 +30,7 @@ export function Nav() {
           <span className={`brand-mark ${profile.avatar ? 'has-photo' : ''}`}>
             {profile.avatar ? <img src={profile.avatar} alt="" /> : profile.initials}
           </span>
-          <span className="brand-name">{profile.name}</span>
+          <Wordmark className="brand-name" />
         </Link>
         {title && <span className="nav-title" aria-hidden="true">{title}</span>}
 

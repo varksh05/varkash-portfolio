@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────
-   Editorial portfolio theme: ivory canvas, near-black text,
-   a single blue accent, Google Sans titles and
+   varksh_ brand theme: ivory canvas, ink-black text, one
+   vermilion accent, Geist titles and Geist Mono details,
    soft flat cards. Light theme only.
    ───────────────────────────────────────────────────────────── */
 
@@ -15,21 +15,21 @@
   --fg: #141413;
   --fg-muted: #5e5d59;
   --fg-faint: #8f8d86;
-  --accent: #2563eb;
-  --accent-ink: #1d4ed8;
-  --accent-tint: rgb(37 99 235 / 0.1);
-  /* section tones: a family of blues */
-  --purple: #2563eb; /* blue */
-  --blue: #0284c7;   /* sky */
+  --accent: #c8421a; /* vermilion: the brand colour */
+  --accent-ink: #a3340f;
+  --accent-tint: rgb(200 66 26 / 0.1);
+  /* section tones: a warm family around vermilion, with teal as the one cool counterpoint */
+  --purple: #c8421a; /* vermilion */
+  --blue: #b45309;   /* amber */
   --green: #0f766e;  /* teal */
-  --orange: #4f46e5; /* indigo */
-  --pink: #475569;   /* slate */
+  --orange: #9f1239; /* rose */
+  --pink: #57534e;   /* stone */
   --btn-light-bg: #141413;
   --btn-light-fg: #faf9f5;
   --chip-bg: #ebe8dd;
   --chip-fg: #3d3d3a;
-  --glow-a: rgb(37 99 235 / 0.10);
-  --glow-b: rgb(147 197 253 / 0.16);
+  --glow-a: rgb(200 66 26 / 0.10);
+  --glow-b: rgb(244 162 89 / 0.16);
   --glow-c: rgb(15 118 110 / 0.07);
   --grid-line: transparent;
   --shadow: 0 24px 48px -28px rgb(20 20 19 / 0.28);
@@ -37,9 +37,9 @@
   --ink-2: #2b2a27;
   --ink-fg: #f5f4ed;
   --ink-muted: #a3a29c;
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --display: 'Google Sans', 'Product Sans', 'Inter', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --display: 'Geist', 'Inter', system-ui, sans-serif;
+  --mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --hand: 'Caveat', 'Segoe Print', cursive;
   --radius: 16px;
   --nav-h: 72px;
@@ -63,7 +63,7 @@ button { cursor: pointer; }
 img { display: block; max-width: 100%; }
 code { font-family: var(--mono); font-size: 0.9em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-::selection { background: rgb(37 99 235 / 0.35); }
+::selection { background: rgb(200 66 26 / 0.3); }
 
 .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .fg-muted { color: var(--fg-muted); }
@@ -102,7 +102,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .btn-ghost { border-color: var(--border); background: var(--glass); backdrop-filter: blur(8px); }
 .btn-ghost:hover { border-color: var(--fg-muted); }
 .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
-.btn-primary:hover:not(:disabled) { background: var(--accent-ink); box-shadow: 0 8px 24px -10px rgb(37 99 235 / 0.6); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-ink); box-shadow: 0 8px 24px -10px rgb(200 66 26 / 0.6); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 /* ── Nav ── */
@@ -130,6 +130,11 @@ code { font-family: var(--mono); font-size: 0.9em; }
   background: var(--accent); color: #fff; font-family: var(--display); font-weight: 600; font-size: 15px;
 }
 .brand-name { font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+/* The varksh_ wordmark: the handle in mono, with a blinking vermilion cursor. */
+.wordmark { font-family: var(--mono); font-weight: 600; letter-spacing: -0.03em; }
+.wordmark-cursor { color: var(--accent); animation: wordmark-blink 1.1s steps(1, end) infinite; }
+@keyframes wordmark-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wordmark-cursor { animation: none; } }
 /* Your photo in place of the initial, with a thin ring so it sits cleanly on any background. */
 .brand-mark.has-photo { overflow: hidden; background: var(--bg-deep); box-shadow: 0 0 0 1px var(--border-soft); }
 .brand-mark.has-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -161,7 +166,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 /* match the 12px-corner rounding of the large buttons (e.g. View my work) */
 .nav-cta { border-radius: 10px; padding: 0 16px; height: 40px; }
 .nav .nav-cta { background: var(--accent); color: #fff; }
-.nav .nav-cta:hover { background: var(--accent-ink); box-shadow: 0 8px 20px -10px rgb(37 99 235 / 0.6); }
+.nav .nav-cta:hover { background: var(--accent-ink); box-shadow: 0 8px 20px -10px rgb(200 66 26 / 0.6); }
 .nav .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
 .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .nav-icon {
@@ -260,16 +265,16 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .idc-front {
   color: #1d1d1f; border: 1px solid rgb(255 255 255 / 0.9);
   background:
-    radial-gradient(60% 80% at 92% 8%, rgb(147 197 253 / 0.6), transparent 62%),
-    radial-gradient(55% 75% at 6% 100%, rgb(196 181 253 / 0.5), transparent 62%),
-    radial-gradient(45% 60% at 62% 70%, rgb(153 246 228 / 0.35), transparent 65%),
-    linear-gradient(135deg, #fbfbfd, #eef1f6);
+    radial-gradient(60% 80% at 92% 8%, rgb(244 162 89 / 0.45), transparent 62%),
+    radial-gradient(55% 75% at 6% 100%, rgb(228 87 46 / 0.28), transparent 62%),
+    radial-gradient(45% 60% at 62% 70%, rgb(153 246 228 / 0.25), transparent 65%),
+    linear-gradient(135deg, #fdfcf8, #f3f0e7);
 }
 .idc-back {
   transform: rotateY(180deg); color: #f5f5f7; border: 1px solid rgb(255 255 255 / 0.08);
   background:
-    radial-gradient(60% 80% at 90% 0%, rgb(59 130 246 / 0.45), transparent 62%),
-    radial-gradient(55% 70% at 0% 100%, rgb(139 92 246 / 0.35), transparent 62%),
+    radial-gradient(60% 80% at 90% 0%, rgb(228 87 46 / 0.45), transparent 62%),
+    radial-gradient(55% 70% at 0% 100%, rgb(180 83 9 / 0.35), transparent 62%),
     linear-gradient(135deg, #1d1d1f, #2a2a2e);
 }
 .idc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 1; }
@@ -280,7 +285,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .idc-ident { display: flex; flex-direction: column; align-items: center; gap: 16px; position: relative; z-index: 1; }
 .idc-photo {
   display: grid; place-items: center; width: 148px; height: 148px; flex: none; border-radius: 32px; overflow: hidden;
-  background: linear-gradient(135deg, #3b82f6, #93c5fd); color: #fff; font-family: var(--display); font-size: 34px; font-weight: 600;
+  background: linear-gradient(135deg, #c8421a, #f4a259); color: #fff; font-family: var(--display); font-size: 34px; font-weight: 600;
   box-shadow: 0 0 0 3px rgb(255 255 255 / 0.9), 0 8px 20px -8px rgb(20 20 19 / 0.4);
 }
 .idc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
@@ -373,7 +378,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .spot { position: relative; isolation: isolate; }
 .spot::before {
   content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(37 99 235 / 0.06), transparent 45%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(200 66 26 / 0.06), transparent 45%);
   transition: opacity 0.3s;
 }
 .stretched::after { content: ''; position: absolute; inset: 0; z-index: 1; }
@@ -1058,7 +1063,7 @@ a.chip:hover, .chip.on { background: var(--accent); color: #fff; }
 .to-top:hover { color: var(--fg); border-color: var(--border); }
 .footer-wordmark {
   margin: 8px 0 -0.18em; text-align: center; white-space: nowrap; user-select: none;
-  font-size: clamp(52px, 12.5vw, 200px); font-weight: 900; letter-spacing: -0.05em; line-height: 0.9;
+  font-family: var(--mono); font-size: clamp(52px, 15vw, 240px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.9;
   background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 14%, transparent), transparent 85%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -1277,7 +1282,7 @@ html.has-cursor :is(input, textarea, [contenteditable='true']) { cursor: text; }
 }
 
 /* ── Editorial layer ───────────────────────────────────────
-   Google Sans titles, flat covers, blue accent details. Kept last
+   Geist titles, flat covers, vermilion accent details. Kept last
    so it refines the shared rules above. */
 .hero-title, .page-title, .section-title, .footer-cta h2, .prose h2, .case-section h2,
 .featured-body h2, .post-card.is-large h3, .cover-title,
@@ -1287,7 +1292,7 @@ html.has-cursor :is(input, textarea, [contenteditable='true']) { cursor: text; }
 .hero-title { font-size: clamp(44px, 6.4vw, 78px); line-height: 1.05; font-weight: 500; letter-spacing: -0.035em; }
 .page-title, .article-title { font-weight: 500; letter-spacing: -0.03em; }
 .section-title { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; }
-/* accent words: blue italic */
+/* accent words: vermilion italic */
 .grad-text, .grad-green {
   background: none; -webkit-text-fill-color: currentColor; color: var(--accent);
   font-family: var(--display); font-style: italic; font-weight: 450;
@@ -1299,7 +1304,7 @@ html.has-cursor :is(input, textarea, [contenteditable='true']) { cursor: text; }
 /* flat illustrated covers */
 .cover::after, .featured-cover::after, .post-card-cover::after { display: none; }
 .cover-title, .featured-mark { text-shadow: none; font-weight: 500; }
-/* brand mark in blue */
+/* brand mark in vermilion */
 .brand-mark { background: var(--accent); box-shadow: none; }
 .footer::before { background: linear-gradient(90deg, transparent, var(--accent), transparent); }
 .footer::after { opacity: 0.35; }
@@ -1307,4 +1312,13 @@ html.has-cursor :is(input, textarea, [contenteditable='true']) { cursor: text; }
 .topic, .chip { font-weight: 500; }
 a.chip:hover, .chip.on { background: var(--fg); color: var(--bg); }
 .text-link, .inline-link { color: var(--accent-ink); }
-::selection { background: rgb(37 99 235 / 0.22); }
+::selection { background: rgb(200 66 26 / 0.2); }
+
+/* ── Lab strip: what I'm building and exploring now ── */
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.lab-item {
+  padding: 20px 22px; border-radius: var(--radius); background: var(--surface);
+  border: 1px solid var(--border-soft); border-top: 3px solid var(--accent);
+}
+.lab-label { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
+.lab-value { margin-top: 8px; font-family: var(--display); font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.35; }

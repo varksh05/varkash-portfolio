@@ -20,11 +20,13 @@ npm run dev        # http://localhost:3000
 
 ## Routes
 
-An editorial portfolio: ivory canvas, Google Sans titles, Inter for body
-text and a single blue accent.
+The **varksh_** brand: ivory canvas, ink-black text and one vermilion accent
+(`#c8421a`), with Geist for titles and body and Geist Mono for the wordmark and
+small labels. The wordmark is `profile.handle` followed by a blinking cursor;
+the favicon is the same idea as a monogram.
 Light theme only. Fully responsive: wide, tablet and phone layouts.
 
-- `/` — hero + flippable ID card, stats, selected work, latest blog posts,
+- `/` — hero + flippable ID card, stats, selected work, lab (from `about.now`), latest blog posts,
   about, experience, toolbox strip, contact form
 - `/work` — all projects; filter with `?tag=`, `?q=`
 - `/blog` — all posts; filter with `?tag=`, `?q=`
