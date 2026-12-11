@@ -48,6 +48,8 @@ const ContentSchema = z.object({
   meta: z.object({ title: z.string(), description: z.string(), updated: z.string() }),
   profile: z.object({
     name: z.string(),
+    // The brand wordmark, shown in the nav and footer as `handle_` with a blinking cursor.
+    handle: z.string(),
     pronunciation: z.string(),
     initials: z.string(),
     role: z.string(),

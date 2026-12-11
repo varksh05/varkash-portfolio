@@ -1,11 +1,12 @@
 {
   "meta": {
-    "title": "Valliyappan — Full Stack Engineer",
-    "description": "Valliyappan is a full stack engineer at Google Operations Center, building web apps and backend services with React, Node.js, NestJS and Python. Selected work, writing and experience.",
-    "updated": "November 2026"
+    "title": "Valliyappan (varksh) — Full Stack Engineer",
+    "description": "Valliyappan (varksh) is a full stack engineer at Google Operations Center who builds whole systems, from message queues and microservices to the interface. Case studies, writing and experience.",
+    "updated": "December 2026"
   },
   "profile": {
     "name": "Valliyappan",
+    "handle": "varksh",
     "pronunciation": "varkash05",
     "initials": "V",
     "role": "Full Stack Engineer",
@@ -30,31 +31,31 @@
     ]
   },
   "hero": {
-    "title": "I build software that feels",
+    "title": "I build the whole system,",
     "highlights": [
-      "calm, fast and obvious.",
-      "a joy to use.",
-      "simple to change.",
-      "fast by default."
+      "from the queue to the pixel.",
+      "from the schema to the screen.",
+      "from the API to the button.",
+      "and keep it calm to use."
     ],
-    "subtitle": "I design and ship products end to end — from data models and APIs to the last pixel of the UI. Lately I’m exploring how AI can make everyday tools feel more human."
+    "subtitle": "I’m Valliyappan, a full stack engineer at Google Operations Center. I like owning a product end to end: the services, the messages between them, and the interface people actually touch. Right now that’s **Rentwise**, nine NestJS services and a TanStack web app."
   },
   "stats": [
     {
       "value": "5+",
-      "label": "Years shipping products"
+      "label": "Years building software"
     },
     {
-      "value": "10+",
-      "label": "Projects shipped"
+      "value": "9",
+      "label": "Services in Rentwise"
     },
     {
-      "value": "2.4K+",
-      "label": "People using my work"
+      "value": "3",
+      "label": "Companies, apprentice to senior"
     },
     {
-      "value": "+21 pts",
-      "label": "Best activation lift"
+      "value": "2",
+      "label": "Promotions at Zuper"
     }
   ],
   "idCard": {
@@ -72,8 +73,143 @@
   },
   "projects": [
     {
-      "slug": "ledger-lite",
+      "slug": "rentwise",
       "featured": true,
+      "title": "Rentwise",
+      "summary": "A property management platform for landlords: tenants, agreements, rent collection with overdue alerts, maintenance and finances. Nine NestJS microservices behind one API, with a TanStack web app on top.",
+      "language": "TypeScript",
+      "year": 2026,
+      "tags": [
+        "NestJS",
+        "Microservices",
+        "RabbitMQ",
+        "Kafka",
+        "PostgreSQL",
+        "React",
+        "TanStack"
+      ],
+      "cover": {
+        "image": "",
+        "colors": [
+          "#e4572e",
+          "#f4a259"
+        ]
+      },
+      "metrics": [
+        {
+          "label": "Services",
+          "value": "9"
+        },
+        {
+          "label": "Messaging",
+          "value": "RPC · events · jobs"
+        },
+        {
+          "label": "Clients",
+          "value": "Web, iOS, Android"
+        }
+      ],
+      "meta": [
+        {
+          "label": "Role",
+          "value": "Solo, end to end"
+        },
+        {
+          "label": "Stack",
+          "value": "NestJS · Postgres · React"
+        },
+        {
+          "label": "Status",
+          "value": "Web app in use; mobile planned"
+        }
+      ],
+      "links": [],
+      "sections": [
+        {
+          "heading": "The problem",
+          "body": "Landlords with a handful of places run them from spreadsheets and WhatsApp. Rent is late and nobody notices, deposits get forgotten, and a leaking tap turns into a week of messages. I wanted one place that keeps track of it all and **tells you** when something needs attention."
+        },
+        {
+          "heading": "What I built",
+          "body": "Communities, properties and tenants; rental agreements with deposits, late fees, prorating and yearly escalation; a payments ledger; maintenance tickets and complaints; and an owner's view of loans, expenses and tax. A daily scan, run in the landlord's own time zone, raises *rent due soon*, *rent overdue* and *agreement expiring* alerts as push notifications."
+        },
+        {
+          "heading": "The architecture",
+          "body": "One public gateway (REST, JWT, OpenAPI) in front of nine NestJS services: identity, realty, billing, maintenance, finance, notification, webhooks, a worker and the gateway itself. Each service owns its own Postgres schema. They talk over **three channels, each used for what it is good at**: RabbitMQ for request and reply, Kafka for ordered, replayable domain events keyed by owner, and BullMQ for cron, delays and retries. Online rent payments arrive as signed Razorpay webhooks, checked, de-duplicated and queued before they become payments."
+        },
+        {
+          "heading": "Details I cared about",
+          "body": "The browser never holds a token: sign-in sets HttpOnly cookies, and rotating refresh tokens detect reuse. Events go out through an outbox and come in through an inbox, so replaying a Kafka topic to rebuild a read model is safe. Failed events retry twice, then land in a dead-letter topic with enough headers to find out why. Money is whole rupees, everywhere."
+        },
+        {
+          "heading": "The web app",
+          "body": "React and the TanStack stack: Router for typed routes and search params, Query for caching over the gateway, Table for the payments ledger and Form for every form. It has no server of its own. It started with one and moved onto the gateway, which is how the backend got its shape."
+        },
+        {
+          "heading": "What's next",
+          "body": "Native apps, SwiftUI on iOS and Jetpack Compose on Android, built against the same OpenAPI contract. Everything runs in Docker locally and deploys through Jenkins."
+        }
+      ]
+    },
+    {
+      "slug": "this-site",
+      "featured": true,
+      "title": "This portfolio",
+      "summary": "The site you're on: a content-driven portfolio built only with TanStack's own pieces, from routing and SSR to data and forms.",
+      "language": "TypeScript",
+      "year": 2026,
+      "tags": [
+        "TanStack Start",
+        "React",
+        "Zod"
+      ],
+      "cover": {
+        "image": "",
+        "colors": [
+          "#1c1b19",
+          "#e4572e"
+        ]
+      },
+      "metrics": [
+        {
+          "label": "Content files",
+          "value": "1"
+        },
+        {
+          "label": "Libraries for state",
+          "value": "TanStack only"
+        }
+      ],
+      "meta": [
+        {
+          "label": "Role",
+          "value": "Design and build"
+        },
+        {
+          "label": "Stack",
+          "value": "TanStack Start · DB · Form"
+        }
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/varksh05/varkash-portfolio"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Why",
+          "body": "I wanted to try TanStack Start end to end, and a portfolio is the one project where I'm the client, the designer and the engineer."
+        },
+        {
+          "heading": "How it works",
+          "body": "Every word on the site comes from one `content.json`, checked against a Zod schema at startup so a typo names the exact field. Projects and posts load into **TanStack DB** collections and the pages read them with live queries. The contact form is **TanStack Form**, and it sends mail through a Start server function with spam protection."
+        }
+      ]
+    },
+    {
+      "slug": "ledger-lite",
+      "featured": false,
       "title": "Ledger Lite",
       "summary": "A personal finance tracker that categorises spending automatically and explains where the money went.",
       "language": "TypeScript",
@@ -145,7 +281,7 @@
     },
     {
       "slug": "trailhead",
-      "featured": true,
+      "featured": false,
       "title": "Trailhead",
       "summary": "An onboarding flow that took new users from sign-up to their first success in under three minutes.",
       "language": "TypeScript",
@@ -354,7 +490,11 @@
     "now": [
       {
         "label": "Building",
-        "value": "This portfolio, with TanStack Start"
+        "value": "Rentwise: native iOS and Android apps on the same API"
+      },
+      {
+        "label": "Exploring",
+        "value": "Kafka event replay, TanStack DB and AI in everyday tools"
       },
       {
         "label": "Learning",
@@ -593,7 +733,7 @@
     "blurb": "Hiring, collaborating, or just curious? Send a note — I usually reply within a day."
   },
   "footer": {
-    "tagline": "Designing and building calm, reliable software — one thoughtful release at a time.",
+    "tagline": "varksh_ is Valliyappan: a full stack engineer who builds whole systems, from the queue to the pixel.",
     "ctaTitle": "Have a project in mind?",
     "ctaText": "Whether it’s a role, a collaboration or a question about my work, I’d love to hear from you."
   }

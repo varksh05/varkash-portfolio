@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { content } from '#/content'
 import { Icon } from './Icon'
+import { Wordmark } from './Wordmark'
 import { SocialIcon } from './SocialIcon'
 
 export function Footer() {
@@ -53,7 +54,7 @@ export function Footer() {
             <span className={`brand-mark ${profile.avatar ? 'has-photo' : ''}`}>
               {profile.avatar ? <img src={profile.avatar} alt="" /> : profile.initials}
             </span>
-            <span className="brand-name">{profile.name}</span>
+            <Wordmark className="brand-name" />
           </Link>
           <p className="footer-tagline">{footer.tagline}</p>
         </div>
@@ -114,7 +115,7 @@ export function Footer() {
         </button>
       </div>
 
-      <p className="footer-wordmark" aria-hidden="true">{profile.name}</p>
+      <p className="footer-wordmark" aria-hidden="true">{profile.handle}_</p>
     </footer>
   )
 }
